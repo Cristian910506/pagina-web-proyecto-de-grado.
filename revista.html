@@ -346,6 +346,41 @@
             overflow: hidden;
             margin: 0 auto; /* Centrar también esto por si acaso el CSS base lo desalinea */
         }
+
+        /* ===== ADAPTACIÓN A MÓVIL (EVITAR OVERLAP CON EL FOOTER) ===== */
+        @media (max-width: 768px) {
+            #ebook-canvas .thumbnails {
+                height: auto !important; /* Permitir crecer con los saltos de línea */
+                margin-top: 30px;
+                padding-bottom: 20px;
+            }
+            #ebook-canvas .thumbnails > div {
+                height: auto !important;
+                margin-top: 0 !important;
+            }
+            #ebook-canvas .thumbnails ul {
+                -webkit-transform: none !important;
+                transform: none !important; /* Evitar scale3d que descuadra la altura real */
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                padding-bottom: 40px;
+            }
+            #ebook-canvas .thumbnails li {
+                margin: 0 !important;
+            }
+            /* Reducir el tamaño visualmente a la mitad para imitar el scale3d deshabilitado */
+            #ebook-canvas .thumbnails img {
+                width: 38px !important;  /* 76 / 2 */
+                height: 50px !important; /* 100 / 2 */
+            }
+            /* Dar más espacio a la sección principal */
+            .ebook-section {
+                padding-bottom: 40px !important;
+                min-height: auto;
+            }
+        }
     </style>
 </head>
 

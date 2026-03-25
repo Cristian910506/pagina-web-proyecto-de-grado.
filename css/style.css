@@ -820,16 +820,26 @@ nav {
     }
 
     /* Textos del reproductor encogidos y centrados */
-    .song-info h3 {
-        font-size: 1.3rem; 
+    .song-info h3,
+    .song-info p {
         white-space: normal;
         word-wrap: break-word; /* Evita que el nombre largo sobresalga de la caja */
         padding: 0 5px;
     }
 
+    .song-info h3 {
+        font-size: 1.3rem; 
+    }
+
+    .song-info p {
+        font-size: 0.95rem;
+    }
+
     /* 2. Barra de progreso que se corta */
     .player-main {
         padding: 20px 10px; /* Reducir padding lateral para dar espacio a la barra */
+        width: 100%;
+        box-sizing: border-box;
     }
     
     .progress-container {
@@ -839,14 +849,15 @@ nav {
 
     /* 3. Botones (anterior/siguiente) que se cortan */
     .controls {
-        gap: 8px; /* Reducir la separación entre botones */
+        gap: 6px; /* Reducir la separación entre botones */
+        flex-wrap: wrap; /* Permitir que los botones bajen si no caben */
     }
 
     .controls .btn {
         min-width: unset; /* Quitar los 130px mínimos para que se achiquen solos */
-        padding: 10px 12px;
-        font-size: 0.8rem; /* Letra un poco más pequeña */
-        width: 100%; /* Repartir mejor el espacio del contenedor flex */
+        padding: 10px 4px; /* Menos padding lateral para que quepan */
+        font-size: 0.75rem; /* Letra un poco más pequeña */
+        flex: 1 1 auto; /* Repartir mejor el espacio del contenedor flex */
     }
 }
 
@@ -1218,11 +1229,20 @@ footer {
     .playlist-container {
         flex-direction: column;
         padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .player-main {
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .album-art {
         width: 200px;
         height: 200px;
+        max-width: 100%;
     }
 
     .song-list {
