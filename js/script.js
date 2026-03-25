@@ -428,8 +428,14 @@ document.addEventListener('mouseover', (e) => {
         lastHoverTarget = target;
         if (target) {
             document.body.classList.add('cursor-hover');
+            if (target.classList.contains('magazine-link')) {
+                document.body.classList.add('cursor-magazine');
+            } else {
+                document.body.classList.remove('cursor-magazine');
+            }
         } else {
             document.body.classList.remove('cursor-hover');
+            document.body.classList.remove('cursor-magazine');
         }
     }
 });

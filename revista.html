@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]> <html lang="es" class="ie6"> <![endif]-->
+<!--[if IE 7 ]>    <html lang="es" class="ie7"> <![endif]-->
+<!--[if IE 8 ]>    <html lang="es" class="ie8"> <![endif]-->
+<!--[if IE 9 ]>    <html lang="es" class="ie9"> <![endif]-->
+<!--[if !IE]><!--> <html lang="es"> <!--<![endif]-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Digital - Herencia Ancestral</title>
+    <!-- Tipografía Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Scripts del ebook (turn.js) -->
+    <script type="text/javascript" src="raizVivaEditorialEbook-main/js/jquery.min.1.7.js"></script>
+    <script type="text/javascript" src="raizVivaEditorialEbook-main/js/modernizr.2.5.3.min.js"></script>
+    <script type="text/javascript" src="raizVivaEditorialEbook-main/js/hash.js"></script>
+
+    <!-- Estilos del ebook adaptados (rutas corregidas) -->
+    <style>
+        /* ===== ESTILOS DEL EBOOK (magazine.css adaptado) ===== */
+        #ebook-canvas {
+            position: relative;
+            width: 100%;
+        }
+
+        #ebook-canvas .magazine-viewport .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 922px;
+            height: 600px;
+            margin: auto;
+        }
+
+        #ebook-canvas .magazine-viewport .magazine {
+            width: 922px;
+            height: 600px;
+            left: -461px;
+            top: -300px;
+        }
+
+        #ebook-canvas .magazine-viewport .page {
+            width: 461px;
+            height: 600px;
+            background-color: white;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+        }
+
+        #ebook-canvas .magazine-viewport .zoomer .region {
+            display: none;
+        }
+
+        #ebook-canvas .magazine .region {
+            position: absolute;
+            overflow: hidden;
+            background: #0066FF;
+            opacity: 0.2;
+            -webkit-border-radius: 10px;
+            -moz-border-radius: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #ebook-canvas .magazine .region:hover {
+            opacity: 0.5;
+        }
+
+        #ebook-canvas .magazine .region.zoom {
+            opacity: 0.01;
+        }
+
+        #ebook-canvas .magazine .region.zoom:hover {
+            opacity: 0.2;
+        }
+
+        #ebook-canvas .magazine .page {
+            -webkit-box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            -moz-box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #ebook-canvas .magazine-viewport .page img {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            margin: 0;
+        }
+
+        #ebook-canvas .magazine .even .gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: -webkit-linear-gradient(left, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.2) 100%);
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        #ebook-canvas .magazine .odd .gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: -webkit-linear-gradient(right, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.15) 100%);
+            background-image: linear-gradient(to left, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.15) 100%);
+        }
+
+        #ebook-canvas .magazine-viewport .zoom-in .even .gradient,
+        #ebook-canvas .magazine-viewport .zoom-in .odd .gradient {
+            display: none;
+        }
+
+        #ebook-canvas .magazine-viewport .loader {
+            background-image: url(raizVivaEditorialEbook-main/pics/loader.gif);
+            width: 22px;
+            height: 22px;
+            position: absolute;
+            top: 280px;
+            left: 219px;
+        }
+
+        #ebook-canvas .magazine-viewport .shadow {
+            -webkit-box-shadow: 0 0 20px #ccc;
+            -moz-box-shadow: 0 0 20px #ccc;
+            box-shadow: 0 0 20px #ccc;
+        }
+
+        #ebook-canvas .magazine-viewport .next-button,
+        #ebook-canvas .magazine-viewport .previous-button {
+            width: 22px;
+            height: 600px;
+            position: absolute;
+            top: 0;
+        }
+
+        #ebook-canvas .magazine-viewport .next-button {
+            right: -22px;
+            -webkit-border-radius: 0 15px 15px 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        #ebook-canvas .magazine-viewport .previous-button {
+            left: -22px;
+            -webkit-border-radius: 15px 0 0 15px;
+            border-radius: 15px 0 0 15px;
+        }
+
+        #ebook-canvas .magazine-viewport .previous-button-hover,
+        #ebook-canvas .magazine-viewport .next-button-hover {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        #ebook-canvas .magazine-viewport .previous-button-hover,
+        #ebook-canvas .magazine-viewport .previous-button-down {
+            background-image: url(raizVivaEditorialEbook-main/pics/arrows.png);
+            background-position: -4px 284px;
+            background-repeat: no-repeat;
+        }
+
+        #ebook-canvas .magazine-viewport .previous-button-down,
+        #ebook-canvas .magazine-viewport .next-button-down {
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        #ebook-canvas .magazine-viewport .next-button-hover,
+        #ebook-canvas .magazine-viewport .next-button-down {
+            background-image: url(raizVivaEditorialEbook-main/pics/arrows.png);
+            background-position: -38px 284px;
+            background-repeat: no-repeat;
+        }
+
+        #ebook-canvas .magazine-viewport .zoom-in .next-button,
+        #ebook-canvas .magazine-viewport .zoom-in .previous-button {
+            display: none;
+        }
+
+        #ebook-canvas .animated {
+            -webkit-transition: margin-left 0.5s;
+            -moz-transition: margin-left 0.5s;
+            transition: margin-left 0.5s;
+        }
+
+        #ebook-canvas .thumbnails {
+            position: relative;
+            width: 100%;
+            height: auto;
+            z-index: 1;
+            margin-top: 20px;
+        }
+
+        #ebook-canvas .thumbnails > div {
+            width: 100%;
+            max-width: 1050px;
+            height: 100px;
+            margin: 20px auto 0; /* Removido margen inferior */
+        }
+
+        #ebook-canvas .thumbnails ul {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            -webkit-transform: scale3d(0.5, 0.5, 1);
+            transform: scale3d(0.5, 0.5, 1);
+            -webkit-transition: -webkit-transform ease-in-out 100ms;
+            transition: transform ease-in-out 100ms;
+        }
+
+        #ebook-canvas .thumbnails-hover ul {
+            -webkit-transform: scale3d(0.6, 0.6, 1);
+            transform: scale3d(0.6, 0.6, 1);
+        }
+
+        #ebook-canvas .thumbnails li {
+            list-style: none;
+            display: inline-block;
+            margin: 0 5px;
+            -webkit-box-shadow: 0 0 10px #ccc;
+            box-shadow: 0 0 10px #ccc;
+            -webkit-transition: -webkit-transform 60ms;
+            transition: transform 60ms;
+            background-color: #fff;
+        }
+
+        #ebook-canvas .thumbnails li span {
+            display: none;
+        }
+
+        #ebook-canvas .thumbnails .current {
+            -webkit-box-shadow: 0 0 10px red;
+            box-shadow: 0 0 10px red;
+        }
+
+        #ebook-canvas .thumbnails .thumb-hover {
+            -webkit-transform: scale3d(1.3, 1.3, 1);
+            transform: scale3d(1.3, 1.3, 1);
+            -webkit-box-shadow: 0 0 10px #666;
+            box-shadow: 0 0 10px #666;
+        }
+
+        #ebook-canvas .thumbnails .thumb-hover span {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            z-index: 2;
+            width: 100%;
+            height: 30px;
+            font: bold 15px arial;
+            line-height: 30px;
+            color: #666;
+            display: block;
+            cursor: default;
+        }
+
+        #ebook-canvas .thumbnails img {
+            float: left;
+            background-color: #fff;
+        }
+
+        #ebook-canvas .exit-message {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            z-index: 10000;
+        }
+
+        #ebook-canvas .exit-message > div {
+            width: 140px;
+            height: 30px;
+            margin: auto;
+            background: rgba(0, 0, 0, 0.5);
+            text-align: center;
+            font: 12px arial;
+            line-height: 30px;
+            color: white;
+            border-radius: 10px;
+        }
+
+        #ebook-canvas .zoom-icon {
+            position: absolute;
+            z-index: 1000;
+            width: 22px;
+            height: 22px;
+            top: 10px;
+            right: 10px;
+            background-image: url(raizVivaEditorialEbook-main/pics/zoom-icons.png);
+            background-size: 88px 22px;
+        }
+
+        #ebook-canvas .zoom-icon-in {
+            background-position: 0 0;
+            cursor: pointer;
+        }
+
+        #ebook-canvas .zoom-icon-in.zoom-icon-in-hover {
+            background-position: -22px 0;
+            cursor: pointer;
+        }
+
+        #ebook-canvas .zoom-icon-out {
+            background-position: -44px 0;
+        }
+
+        #ebook-canvas .zoom-icon-out.zoom-icon-out-hover {
+            background-position: -66px 0;
+            cursor: pointer;
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL DEL EBOOK EN LA PÁGINA ===== */
+        .ebook-section {
+            position: relative;
+            width: 100%;
+            /* margen superior generoso para separar el ebook de los botones de navegación */
+            padding-top: 200px;
+            padding-bottom: 80px; 
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Esto asegura que el #ebook-canvas quede centrado */
+            justify-content: center;
+        }
+
+        #ebook-canvas {
+            position: relative;
+            width: 100%; 
+            max-width: 922px; /* Ancho máximo del flipbook */
+            /* margin auto extra para asegurar el centrado si flex fallara */
+            margin: 0 auto;
+            height: auto;
+            overflow: visible;
+        }
+
+        #ebook-canvas .magazine-viewport {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto; /* Centrar también esto por si acaso el CSS base lo desalinea */
+        }
+    </style>
+</head>
+
+<body class="page-revista">
+    <!-- CURSOR PERSONALIZADO -->
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <header>
+        <nav>
+            <div class="logo"><strong>RESISTENCIA PACÍFICA</strong></div>
+            <ul class="nav-links">
+                <li><a href="index.html?skipIntro=true">Home</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="playlist.html">Playlist</a></li>
+                <li><a href="territorio.html">Territorio</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN EBOOK INTEGRADO -->
+    <section class="ebook-section">
+        <div id="ebook-canvas">
+
+            <div class="zoom-icon zoom-icon-in"></div>
+
+            <div class="magazine-viewport">
+                <div class="container">
+                    <div class="magazine">
+                        <!-- Next button -->
+                        <div ignore="1" class="next-button"></div>
+                        <!-- Previous button -->
+                        <div ignore="1" class="previous-button"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="thumbnails">
+                <div>
+                    <ul>
+                        <li class="i">
+                            <img src="raizVivaEditorialEbook-main/1x/1-thumb.png" width="76" height="100" class="page-1">
+                            <span>1</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/2-thumb.png" width="76" height="100" class="page-2">
+                            <img src="raizVivaEditorialEbook-main/1x/3-thumb.png" width="76" height="100" class="page-3">
+                            <span>2-3</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/4-thumb.png" width="76" height="100" class="page-4">
+                            <img src="raizVivaEditorialEbook-main/1x/5-thumb.png" width="76" height="100" class="page-5">
+                            <span>4-5</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/6-thumb.png" width="76" height="100" class="page-6">
+                            <img src="raizVivaEditorialEbook-main/1x/7-thumb.png" width="76" height="100" class="page-7">
+                            <span>6-7</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/8-thumb.png" width="76" height="100" class="page-8">
+                            <img src="raizVivaEditorialEbook-main/1x/9-thumb.png" width="76" height="100" class="page-9">
+                            <span>8-9</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/10-thumb.png" width="76" height="100" class="page-10">
+                            <img src="raizVivaEditorialEbook-main/1x/11-thumb.png" width="76" height="100" class="page-11">
+                            <span>10-11</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/12-thumb.png" width="76" height="100" class="page-12">
+                            <img src="raizVivaEditorialEbook-main/1x/13-thumb.png" width="76" height="100" class="page-13">
+                            <span>12-13</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/14-thumb.png" width="76" height="100" class="page-14">
+                            <img src="raizVivaEditorialEbook-main/1x/15-thumb.png" width="76" height="100" class="page-15">
+                            <span>14-15</span>
+                        </li>
+                        <li class="d">
+                            <img src="raizVivaEditorialEbook-main/1x/16-thumb.png" width="76" height="100" class="page-16">
+                            <img src="raizVivaEditorialEbook-main/1x/17-thumb.png" width="76" height="100" class="page-17">
+                            <span>16-17</span>
+                        </li>
+                        <li class="i">
+                            <img src="raizVivaEditorialEbook-main/1x/18-thumb.png" width="76" height="100" class="page-18">
+                            <span>18</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div><!-- /#ebook-canvas -->
+    </section>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <p>&copy; 2026 Proyecto Resistencia Pacífica</p>
+        <div class="footer-names">
+            <span>Daniela Eslava</span>
+            <span>Mauricio Marín</span>
+            <span>Cristian Téllez</span>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <script type="text/javascript">
+
+        // Prefijo de ruta al ebook
+        var EBOOK_PATH = 'raizVivaEditorialEbook-main/';
+
+        /* ====== FUNCIONES DEL MAGAZINE (magazine.js adaptado) ====== */
+
+        function addPage(page, book) {
+            var element = $('<div />', {});
+            if (book.turn('addPage', element, page)) {
+                element.html('<div class="gradient"></div><div class="loader"></div>');
+                loadPage(page, element);
+            }
+        }
+
+        function loadPage(page, pageElement) {
+            var img = $('<img />');
+            img.mousedown(function (e) { e.preventDefault(); });
+            img.load(function () {
+                $(this).css({ width: '100%', height: '100%' });
+                $(this).appendTo(pageElement);
+                pageElement.find('.loader').remove();
+            });
+            img.attr('src', EBOOK_PATH + '1x/' + page + '.png');
+            loadRegions(page, pageElement);
+        }
+
+        function zoomTo(event) {
+            setTimeout(function () {
+                if ($('.magazine-viewport').data().regionClicked) {
+                    $('.magazine-viewport').data().regionClicked = false;
+                } else {
+                    if ($('.magazine-viewport').zoom('value') == 1) {
+                        $('.magazine-viewport').zoom('zoomIn', event);
+                    } else {
+                        $('.magazine-viewport').zoom('zoomOut');
+                    }
+                }
+            }, 1);
+        }
+
+        function loadRegions(page, element) {
+            $.getJSON(EBOOK_PATH + '1x/' + page + '-regions.json').done(function (data) {
+                $.each(data, function (key, region) { addRegion(region, element); });
+            });
+        }
+
+        function addRegion(region, pageElement) {
+            var reg = $('<div />', { 'class': 'region  ' + region['class'] }),
+                options = $('.magazine').turn('options'),
+                pageWidth = options.width / 2,
+                pageHeight = options.height;
+            reg.css({
+                top: Math.round(region.y / pageHeight * 100) + '%',
+                left: Math.round(region.x / pageWidth * 100) + '%',
+                width: Math.round(region.width / pageWidth * 100) + '%',
+                height: Math.round(region.height / pageHeight * 100) + '%'
+            }).attr('region-data', $.param(region.data || ''));
+            reg.appendTo(pageElement);
+        }
+
+        function regionClick(event) {
+            var region = $(event.target);
+            if (region.hasClass('region')) {
+                $('.magazine-viewport').data().regionClicked = true;
+                setTimeout(function () { $('.magazine-viewport').data().regionClicked = false; }, 100);
+                var regionType = $.trim(region.attr('class').replace('region', ''));
+                return processRegion(region, regionType);
+            }
+        }
+
+        function processRegion(region, regionType) {
+            var data = decodeParams(region.attr('region-data'));
+            switch (regionType) {
+                case 'link': window.open(data.url); break;
+                case 'zoom':
+                    var regionOffset = region.offset(),
+                        viewportOffset = $('.magazine-viewport').offset(),
+                        pos = { x: regionOffset.left - viewportOffset.left, y: regionOffset.top - viewportOffset.top };
+                    $('.magazine-viewport').zoom('zoomIn', pos);
+                    break;
+                case 'to-page': $('.magazine').turn('page', data.page); break;
+            }
+        }
+
+        function loadLargePage(page, pageElement) {
+            var img = $('<img />');
+            img.load(function () {
+                var prevImg = pageElement.find('img');
+                $(this).css({ width: '100%', height: '100%' });
+                $(this).appendTo(pageElement);
+                prevImg.remove();
+            });
+            img.attr('src', EBOOK_PATH + '1x/' + page + '-large.png');
+        }
+
+        function loadSmallPage(page, pageElement) {
+            var img = pageElement.find('img');
+            img.css({ width: '100%', height: '100%' });
+            img.unbind('load');
+            img.attr('src', EBOOK_PATH + '1x/' + page + '.png');
+        }
+
+        function isChrome() { return navigator.userAgent.indexOf('Chrome') != -1; }
+
+        function disableControls(page) {
+            if (page == 1) $('.previous-button').hide(); else $('.previous-button').show();
+            if (page == $('.magazine').turn('pages')) $('.next-button').hide(); else $('.next-button').show();
+        }
+
+        function resizeViewport() {
+            var width = $('#ebook-canvas').width(),
+                height = 500, // altura fija del magazine-viewport
+                options = $('.magazine').turn('options');
+
+            $('.magazine').removeClass('animated');
+            $('.magazine-viewport').css({ width: width, height: height }).zoom('resize');
+
+            if ($('.magazine').turn('zoom') == 1) {
+                var bound = calculateBound({
+                    width: options.width,
+                    height: options.height,
+                    boundWidth: Math.min(options.width, width),
+                    boundHeight: Math.min(options.height, height)
+                });
+
+                if (bound.width % 2 !== 0) bound.width -= 1;
+
+                if (bound.width != $('.magazine').width() || bound.height != $('.magazine').height()) {
+                    $('.magazine').turn('size', bound.width, bound.height);
+                    if ($('.magazine').turn('page') == 1) $('.magazine').turn('peel', 'br');
+                    $('.next-button').css({ height: bound.height, backgroundPosition: '-38px ' + (bound.height / 2 - 32 / 2) + 'px' });
+                    $('.previous-button').css({ height: bound.height, backgroundPosition: '-4px ' + (bound.height / 2 - 32 / 2) + 'px' });
+                }
+
+                $('.magazine').css({ top: -bound.height / 2, left: -bound.width / 2 });
+            }
+
+            // Thumbnails: en su propio flujo, sin posiciones absolutas forzadas.
+            $('.thumbnails').css({ height: '110px' });
+            $('.thumbnails > div').css({ marginTop: '10px' });
+
+            $('.magazine').addClass('animated');
+        }
+
+        function largeMagazineWidth() { return 2214; }
+
+        function decodeParams(data) {
+            var parts = data.split('&'), d, obj = {};
+            for (var i = 0; i < parts.length; i++) {
+                d = parts[i].split('=');
+                obj[decodeURIComponent(d[0])] = decodeURIComponent(d[1]);
+            }
+            return obj;
+        }
+
+        function calculateBound(d) {
+            var bound = { width: d.width, height: d.height };
+            if (bound.width > d.boundWidth || bound.height > d.boundHeight) {
+                var rel = bound.width / bound.height;
+                if (d.boundWidth / rel > d.boundHeight && d.boundHeight * rel <= d.boundWidth) {
+                    bound.width = Math.round(d.boundHeight * rel);
+                    bound.height = d.boundHeight;
+                } else {
+                    bound.width = d.boundWidth;
+                    bound.height = Math.round(d.boundWidth / rel);
+                }
+            }
+            return bound;
+        }
+
+        /* ====== INICIO DEL FLIPBOOK ====== */
+
+        function loadApp() {
+            $('#ebook-canvas').fadeIn(1000);
+            var flipbook = $('.magazine');
+
+            if (flipbook.width() == 0 || flipbook.height() == 0) {
+                setTimeout(loadApp, 10);
+                return;
+            }
+
+            flipbook.turn({
+                width: 922,
+                height: 600,
+                duration: 1000,
+                acceleration: !isChrome(),
+                gradients: true,
+                autoCenter: true,
+                elevation: 50,
+                pages: 18,
+                when: {
+                    turning: function (event, page, view) {
+                        var book = $(this),
+                            currentPage = book.turn('page'),
+                            pages = book.turn('pages');
+
+                        Hash.go('page/' + page).update();
+                        disableControls(page);
+
+                        $('.thumbnails .page-' + currentPage).parent().removeClass('current');
+                        $('.thumbnails .page-' + page).parent().addClass('current');
+                    },
+                    turned: function (event, page, view) {
+                        disableControls(page);
+                        $(this).turn('center');
+                        if (page == 1) { $(this).turn('peel', 'br'); }
+                    },
+                    missing: function (event, pages) {
+                        for (var i = 0; i < pages.length; i++) addPage(pages[i], $(this));
+                    }
+                }
+            });
+
+            // Zoom
+            $('.magazine-viewport').zoom({
+                flipbook: $('.magazine'),
+                max: function () { return largeMagazineWidth() / $('.magazine').width(); },
+                when: {
+                    swipeLeft: function () { $(this).zoom('flipbook').turn('next'); },
+                    swipeRight: function () { $(this).zoom('flipbook').turn('previous'); },
+                    resize: function (event, scale, page, pageElement) {
+                        if (scale == 1) loadSmallPage(page, pageElement);
+                        else loadLargePage(page, pageElement);
+                    },
+                    zoomIn: function () {
+                        $('.thumbnails').hide();
+                        $('.magazine').removeClass('animated').addClass('zoom-in');
+                        $('.zoom-icon').removeClass('zoom-icon-in').addClass('zoom-icon-out');
+                        if (!window.escTip && !$.isTouch) {
+                            escTip = true;
+                            $('<div />', { 'class': 'exit-message' }).html('<div>Press ESC to exit</div>').appendTo($('body')).delay(2000).animate({ opacity: 0 }, 500, function () { $(this).remove(); });
+                        }
+                    },
+                    zoomOut: function () {
+                        $('.exit-message').hide();
+                        $('.thumbnails').fadeIn();
+                        $('.zoom-icon').removeClass('zoom-icon-out').addClass('zoom-icon-in');
+                        setTimeout(function () { $('.magazine').addClass('animated').removeClass('zoom-in'); resizeViewport(); }, 0);
+                    }
+                }
+            });
+
+            if ($.isTouch) $('.magazine-viewport').bind('zoom.doubleTap', zoomTo);
+            else $('.magazine-viewport').bind('zoom.tap', zoomTo);
+
+            // Teclas de flecha
+            $(document).keydown(function (e) {
+                var previous = 37, next = 39, esc = 27;
+                switch (e.keyCode) {
+                    case previous: $('.magazine').turn('previous'); e.preventDefault(); break;
+                    case next: $('.magazine').turn('next'); e.preventDefault(); break;
+                    case esc: $('.magazine-viewport').zoom('zoomOut'); e.preventDefault(); break;
+                }
+            });
+
+            Hash.on('^page\/([0-9]*)$', {
+                yep: function (path, parts) {
+                    var page = parts[1];
+                    if (page !== undefined) { if ($('.magazine').turn('is')) $('.magazine').turn('page', page); }
+                },
+                nop: function (path) { if ($('.magazine').turn('is')) $('.magazine').turn('page', 1); }
+            });
+
+            $(window).resize(function () { resizeViewport(); }).bind('orientationchange', function () { resizeViewport(); });
+
+            // Miniaturas
+            $('.thumbnails').click(function (event) {
+                var page;
+                if (event.target && (page = /page-([0-9]+)/.exec($(event.target).attr('class')))) {
+                    $('.magazine').turn('page', page[1]);
+                }
+            });
+
+            $('.thumbnails li').bind($.mouseEvents.over, function () {
+                $(this).addClass('thumb-hover');
+            }).bind($.mouseEvents.out, function () {
+                $(this).removeClass('thumb-hover');
+            });
+
+            if ($.isTouch) {
+                $('.thumbnails').addClass('thumbanils-touch').bind($.mouseEvents.move, function (event) { event.preventDefault(); });
+            } else {
+                $('.thumbnails ul').mouseover(function () {
+                    $('.thumbnails').addClass('thumbnails-hover');
+                }).mousedown(function () {
+                    return false;
+                }).mouseout(function () {
+                    $('.thumbnails').removeClass('thumbnails-hover');
+                });
+            }
+
+            if ($.isTouch) { $('.magazine').bind('touchstart', regionClick); }
+            else { $('.magazine').click(regionClick); }
+
+            $('.next-button').bind($.mouseEvents.over, function () { $(this).addClass('next-button-hover'); })
+                .bind($.mouseEvents.out, function () { $(this).removeClass('next-button-hover'); })
+                .bind($.mouseEvents.down, function () { $(this).addClass('next-button-down'); })
+                .bind($.mouseEvents.up, function () { $(this).removeClass('next-button-down'); })
+                .click(function () { $('.magazine').turn('next'); });
+
+            $('.previous-button').bind($.mouseEvents.over, function () { $(this).addClass('previous-button-hover'); })
+                .bind($.mouseEvents.out, function () { $(this).removeClass('previous-button-hover'); })
+                .bind($.mouseEvents.down, function () { $(this).addClass('previous-button-down'); })
+                .bind($.mouseEvents.up, function () { $(this).removeClass('previous-button-down'); })
+                .click(function () { $('.magazine').turn('previous'); });
+
+            resizeViewport();
+            $('.magazine').addClass('animated');
+        }
+
+        // Icono de zoom
+        $('.zoom-icon').bind('mouseover', function () {
+            if ($(this).hasClass('zoom-icon-in')) $(this).addClass('zoom-icon-in-hover');
+            if ($(this).hasClass('zoom-icon-out')) $(this).addClass('zoom-icon-out-hover');
+        }).bind('mouseout', function () {
+            if ($(this).hasClass('zoom-icon-in')) $(this).removeClass('zoom-icon-in-hover');
+            if ($(this).hasClass('zoom-icon-out')) $(this).removeClass('zoom-icon-out-hover');
+        }).bind('click', function () {
+            if ($(this).hasClass('zoom-icon-in')) $('.magazine-viewport').zoom('zoomIn');
+            else if ($(this).hasClass('zoom-icon-out')) $('.magazine-viewport').zoom('zoomOut');
+        });
+
+        $('#ebook-canvas').hide();
+
+        // Cargar turn.js o versión HTML4
+        // NOTA: magazine.js NO se incluye aquí porque sus funciones ya están
+        // integradas inline arriba con las rutas corregidas (EBOOK_PATH).
+        yepnope({
+            test: Modernizr.csstransforms,
+            yep: [EBOOK_PATH + 'js/turn.js'],
+            nope: [EBOOK_PATH + 'js/turn.html4.min.js'],
+            both: [EBOOK_PATH + 'js/zoom.min.js'],
+            complete: loadApp
+        });
+
+    </script>
+
+</body>
+
+</html>
