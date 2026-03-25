@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonidos del Pacífico - Herencia Ancestral</title>
+    <!-- Tipografía Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-playlist">
+    <!-- CURSOR PERSONALIZADO -->
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <header>
+        <nav>
+            <div class="logo"><strong>RESISTENCIA PACÍFICA</strong></div>
+            <ul class="nav-links">
+                <li><a href="index.html?skipIntro=true">Home</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="playlist.html">Playlist</a></li>
+                <li><a href="territorio.html">Territorio</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN PLAYLIST -->
+    <section id="playlist" class="playlist-section reveal active">
+        <div class="section-header" style="text-align: center; padding-top: 20px; margin-bottom: 50px; display: flex; flex-direction: column; align-items: center; width: 100%;">
+            <h2 style="margin-bottom: 25px; font-size: 1.8rem; font-weight: 600; color: #fff; text-transform: none; letter-spacing: 1px;">Sonidos del Pacífico</h2>
+            <p style="margin: 0 auto; max-width: 800px; text-align: center; opacity: 0.9;">Desde el Currulao hasta el Dancehall contemporáneo.</p>
+        </div>
+
+        <div class="playlist-container" id="playerContainer">
+            <div class="player-main">
+                <div class="album-art"></div>
+                <div class="song-info">
+                    <h3 id="currentSongTitle">Selecciona una canción</h3>
+                    <p id="currentSongArtist">Folclore & Urbano</p>
+                </div>
+
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="time-info">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+
+                <div class="controls">
+                    <button id="prevBtn" class="btn btn-outline">&laquo; Anterior</button>
+                    <button id="playBtn" class="btn btn-primary">Reproducir</button>
+                    <button id="nextBtn" class="btn btn-outline">Siguiente &raquo;</button>
+                </div>
+
+                <audio id="main-audio" src=""></audio>
+            </div>
+            <ul class="song-list" id="songList">
+                <li class="song-item active"
+                    data-src="assets/audio/YTDown.com_YouTube_Kilele-Grupo-Bahia_Media_ZIEjW_l0fs4_007_128k.mp3">
+                    <span>Kilele - Grupo Bahía</span>
+                    <span>Marimba / Folclore</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_La-memoria-de-Justino-Ines-Granja_Media_2FAst6jo8b8_007_128k.mp3">
+                    <span>La memoria de Justino - Agrupación Socavón</span>
+                    <span>Currulao / Folclore</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_Mi-Buenaventura-Perogoyo-Y-Su-Combo-Vaca_Media_WH99liZYN6A_006_128k.mp3">
+                    <span>Mi Buenaventura - Peregoyo y su Combo Vacaná</span>
+                    <span>Currulao / Folclore</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Muevelo-Negro_Media_2wwIn-hCogA_009_128k.mp3">
+                    <span>Muévelo Negro - Quantic & Nidia Góngora</span>
+                    <span>Pacífico / Fusión</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Pailas-Parcera_Media_6cFKi2v15k4_009_128k.mp3">
+                    <span>Paila Parcera - Slow Mike ft. Luister La Voz</span>
+                    <span>Urbano / Champeta</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_Pescao-Envenenao-Estudio-En-Vivo_Media_3tpJZNuNX9g_008_128k.mp3">
+                    <span>Pescao Envenenao - ChocQuibTown</span>
+                    <span>Folclore / Fusión</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Poniendote-a-Gozar_Media_-N4Zz7UEATc_009_128k.mp3">
+                    <span>Poniéndote a Gozar - Rancho Aparte Chirimía</span>
+                    <span>Chirimía / Folclore</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_Quitate-de-Mi-Escalera_Media_dPLs0NX3tBk_009_128k.mp3">
+                    <span>Quítate de mi Escalera - Canalón de Timbiquí</span>
+                    <span>Pacífico / Tradicional</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_Sabras-Herencia-de-Timbiqui-Video-Oficia_Media_srE7nr4xuGI_009_128k.mp3">
+                    <span>Sabrás - Herencia de Timbiquí</span>
+                    <span>Pop / Folclore</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_Somos-Pacifico-ChocQuibTown-Letra_Media_egvM79w5tRI_006_128k.mp3">
+                    <span>Somos Pacífico - ChocQuibTown</span>
+                    <span>Urbano / Fusión</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_Te-vengo-a-cantar-Grupo-Bahia_Media_mjeF1fdz75M_005_128k.mp3">
+                    <span>Te vengo a cantar - Grupo Bahía</span>
+                    <span>Currulao / Folclore</span>
+                </li>
+                <li class="song-item"
+                    data-src="assets/audio/YTDown.com_YouTube_Urucum-na-Cara-e-Ines-Granja-San-Antonio_Media_XBqrFFx-nPA_007_128k.mp3">
+                    <span>Urucum na Cara - Inés Granja</span>
+                    <span>Folclore</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Yo-Me-Llamo-Cumbia_Media_a2vN--k4w7c_009_128k.mp3">
+                    <span>Yo Me Llamo Cumbia - Leonor González Mina</span>
+                    <span>Cumbia</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Blaiz-Fayah-x-DJ-Glad-Tikitak-Official-V_Media_iMDQy2HwO8A_009_128k.mp3">
+                    <span>Tikitak - Blaiz Fayah x DJ Glad</span>
+                    <span>Fusión / Urbano</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Dejarse-Ir_Media_XcigWjRA7OA_009_128k.mp3">
+                    <span>Dejarse Ir - Zully Murillo</span>
+                    <span>Pacífico / Fusión</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Grupo-Saboreo-La-Vamo-A-Tumbar_Media_EefXuaI9CDQ_006_128k.mp3">
+                    <span>La Vamo A Tumbar - Grupo Saboreo</span>
+                    <span>Chirimía / Folclore</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_amanece-herencia-de-timbiqui-musica-del-_Media_1NACHLympcg_005_128k.mp3">
+                    <span>Amanece - Herencia de Timbiquí</span>
+                    <span>Pop / Folclore</span>
+                </li>
+                <li class="song-item" data-src="assets/audio/YTDown.com_YouTube_Jossman-x-Canalon-de-Timbiqui-x-Nidia-Go_Media_34gTvmFuMkI_009_128k.mp3">
+                    <span>Jossman x Canalón - Jossman ft. Niña Góngora</span>
+                    <span>Fusión / Pacífico</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <p>&copy; 2026 Proyecto Resistencia Pacífica</p>
+        <div class="footer-names">
+            <span>Daniela Eslava</span>
+            <span>Mauricio Marín</span>
+            <span>Cristian Téllez</span>
+        </div>
+        <div class="footer-attribution">
+            recursos visuales gracias a bancos de imágenes gratuitos
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

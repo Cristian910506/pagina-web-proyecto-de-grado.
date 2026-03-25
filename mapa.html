@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa del Pacífico - Herencia Ancestral</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Leaflet CSS: Librería para mapas interactivos -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Estilos Globales -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mapa.css">
+</head>
+
+<body class="page-mapa">
+    <!-- CURSOR PERSONALIZADO (Componente visual interactivo) -->
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- CABECERA DE NAVEGACIÓN -->
+    <header>
+        <nav>
+            <div class="logo"><strong>RESISTENCIA PACÍFICA</strong></div>
+            <ul class="nav-links">
+                <li><a href="index.html?skipIntro=true">Home</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="playlist.html">Playlist</a></li>
+                <li><a href="territorio.html">Territorio</a></li>
+                <li><a href="mapa.html" class="active">Mapa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN DEL MAPA INTERACTIVO -->
+    <section class="mapa-section reveal active">
+        <!-- Encabezado de la Sección (Actualizado) -->
+        <div class="section-header"
+            style="text-align: center; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; width: 100%;">
+            <h1
+                style="margin-bottom: 25px; font-size: 1.8rem; font-weight: 600; color: #fff; text-transform: none; letter-spacing: 1px;">
+                Explorador del Pacífico</h1>
+            <p
+                style="text-align: center; max-width: 850px; margin: 0 auto; font-size: 1.15rem; opacity: 0.9; line-height: 1.6;">
+                Descubre datos y ubicaciones de esta región llena de magia, naturaleza y ancestralidad.</p>
+        </div>
+
+        <!-- Aplicación de Mapa y Guía -->
+        <div class="map-app-container">
+            <!-- Guía Lateral: Listado de puntos de interés interactivos -->
+            <aside class="guide-panel" id="guide-panel">
+                <h3>Guía de Exploración</h3>
+                <div id="guide-content">
+                    <!-- Contenido inyectado dinámicamente desde el script inferior -->
+                </div>
+            </aside>
+
+            <!-- Visor de Mapa: Renderizado con Leaflet Engine -->
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 Proyecto Resistencia Pacífica</p>
+        <div class="footer-names">
+            <span>Daniela Eslava</span>
+            <span>Mauricio Marín</span>
+            <span>Cristian Téllez</span>
+        </div>
+        <div class="footer-attribution">
+            recursos visuales gracias a bancos de imágenes gratuitos
+        </div>
+    </footer>
+
+    <!-- SCRIPTS Y LIBRERÍAS -->
+    <!-- Leaflet Engine -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Lógica Global -->
+    <script src="js/script.js"></script>
+
+    <!-- LÓGICA ESPECÍFICA DEL MAPA (Restaurada Inline) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapContainer = document.getElementById('map');
+            if (!mapContainer) return;
+
+            // 1. Inicializar Mapa (Centro del Pacífico Colombiano)
+            const map = L.map('map').setView([4.5, -77.3], 6);
+
+            // 2. Capa de Mapa (OpenStreetMap Estándar a color)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            // 3. Datos Geográficos Verificados
+            const locations = [
+                { id: "buenaventura", title: "Buenaventura", category: "Ciudades y Municipios", lat: 3.8801, lng: -77.0311, info: "Principal puerto marítimo de Colombia y núcleo cultural del Pacífico vallecaucano." },
+                { id: "quibdo", title: "Quibdó", category: "Ciudades y Municipios", lat: 5.6947, lng: -76.6611, info: "Capital del departamento del Chocó, a orillas del río Atrato. Famosa por las fiestas de San Pacho." },
+                { id: "tumaco", title: "Tumaco", category: "Ciudades y Municipios", lat: 1.8067, lng: -78.7646, info: "'La Perla del Pacífico', famosa por sus hermosas playas, gastronomía y manglares." },
+                { id: "guapi", title: "Guapi", category: "Ciudades y Municipios", lat: 2.5721, lng: -77.8863, info: "Ubicada en el departamento del Cauca, es conocida como la cuna de la marimba de chonta." },
+                { id: "nuqui", title: "Nuquí", category: "Ciudades y Municipios", lat: 5.7125, lng: -77.2683, info: "Destino ecoturístico supremo donde playas prístinas y densas selvas se funden en el paisaje." },
+                { id: "bahiasolano", title: "Bahía Solano", category: "Ciudades y Municipios", lat: 6.2262, lng: -77.4044, info: "Paraíso natural e increíble punto para la pesca deportiva, el buceo y descanso." },
+
+                { id: "oceanopacifico", title: "Océano Pacífico", category: "Ríos y Mares", lat: 3.5, lng: -79.5, info: "Baña la extensa costa occidental de Colombia, aportando una inmensa riqueza y cultura." },
+                { id: "rioatrato", title: "Río Atrato", category: "Ríos y Mares", lat: 6.5, lng: -76.8, info: "Uno de los ríos más caudalosos del mundo, de vital importancia para la comunicación chocoana." },
+                { id: "riosanjuan", title: "Río San Juan", category: "Ríos y Mares", lat: 4.23, lng: -77.12, info: "Inmenso y mágico río que atraviesa espesas selvas y comunidades afro e indígenas." },
+
+                { id: "gorgona", title: "Isla Gorgona", category: "Zonas Turísticas", lat: 2.9667, lng: -78.1833, info: "Antes prisión, hoy Parque Nacional Natural, referente turístico de buceo a nivel mundial." },
+                { id: "malpelo", title: "Santuario de Malpelo", category: "Zonas Turísticas", lat: 4.0042, lng: -81.6083, info: "Isla oceánica volcánica rodeada del hábitat perfecto para ver inmensos bancos de tiburones." },
+                { id: "ensenadautria", title: "PNN Ensenada de Utría", category: "Zonas Turísticas", lat: 6.015, lng: -77.348, info: "Famosa ensenada conocida como 'sala de partos' por ser hábitat ideal de especies en migración." },
+                { id: "playablanca", title: "Playa Blanca", category: "Zonas Turísticas", lat: 5.75, lng: -77.3, info: "Cerca a Nuquí, hermosa playa relajante para viajeros buscando paz y conexión pura con el mar." },
+
+                { id: "bahiamalaga", title: "PNN Uramba Bahía Málaga", category: "Avistamiento de Ballenas", lat: 3.966, lng: -77.322, info: "Lugar sagrado de reproducción para las ballenas jorobadas de julio a noviembre." },
+                { id: "tribuga", title: "Golfo de Tribugá", category: "Avistamiento de Ballenas", lat: 5.7, lng: -77.4, info: "Clave en la ruta migratoria natural, escenario para avistar el majestuoso salto de ballenas." },
+
+                { id: "manglares", title: "Manglares del Pacífico", category: "Vegetación y Ecosistemas", lat: 2.8, lng: -78.0, info: "Bosques anfibios fundamentales; protegen las costas y son fuente de alimento de la piangua." },
+                { id: "selvachoco", title: "Selva del Chocó Biogeográfico", category: "Vegetación y Ecosistemas", lat: 5.3, lng: -76.4, info: "Considerado uno de los puntos ecológicos más biodiversos y lluviosos del planeta." }
+            ];
+
+            const guideContent = document.getElementById('guide-content');
+            const categories = {};
+
+            locations.forEach(loc => {
+                if (!categories[loc.category]) categories[loc.category] = [];
+                categories[loc.category].push(loc);
+            });
+
+            for (const [catName, spots] of Object.entries(categories)) {
+                // Crear contenedor de categoría en el panel
+                const catDiv = document.createElement('div');
+                catDiv.className = 'guide-category';
+                catDiv.innerHTML = `<h4>${catName}</h4><ul class="guide-list"></ul>`;
+                guideContent.appendChild(catDiv);
+
+                const ul = catDiv.querySelector('ul');
+
+                spots.forEach(spot => {
+                    // Estilo del icono personalizado
+                    const customIcon = L.divIcon({
+                        className: 'custom-marker',
+                        html: '',
+                        iconSize: [18, 18],
+                        iconAnchor: [9, 9]
+                    });
+
+                    // Crear marcador en el mapa
+                    const marker = L.marker([spot.lat, spot.lng], { icon: customIcon })
+                        .addTo(map)
+                        .bindPopup(`<div style="min-width:150px"><h4>${spot.title}</h4><p>${spot.info}</p></div>`);
+
+                    // Crear elemento en la lista lateral
+                    const li = document.createElement('li');
+                    li.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>` + spot.title;
+
+                    li.addEventListener('click', () => {
+                        // Gestionar estado activo en la lista
+                        document.querySelectorAll('.guide-list li').forEach(el => el.classList.remove('active'));
+                        li.classList.add('active');
+
+                        // Vuelo animado hacia el marcador
+                        map.flyTo([spot.lat, spot.lng], 9, { animate: true, duration: 1.5 });
+                        setTimeout(() => marker.openPopup(), 1300);
+                    });
+
+                    ul.appendChild(li);
+                });
+            }
+
+            // Corregir tamaño del mapa tras renderizado inicial
+            setTimeout(() => map.invalidateSize(), 500);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Pacífico 2026 - Herencia Ancestral</title>
+    <!-- Tipografía Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-calendario">
+    <!-- CURSOR PERSONALIZADO -->
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <header>
+        <nav>
+            <div class="logo"><strong>RESISTENCIA PACÍFICA</strong></div>
+            <ul class="nav-links">
+                <li><a href="index.html?skipIntro=true">Home</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="calendario.html">Calendario</a></li>
+                <li><a href="playlist.html">Playlist</a></li>
+                <li><a href="territorio.html">Territorio</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN CALENDARIO 2026 -->
+    <section id="calendario" class="calendar-section reveal active">
+        <div class="section-header"
+            style="text-align: center; padding-top: 20px; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; width: 100%;">
+            <h2
+                style="margin-bottom: 25px; font-size: 1.8rem; font-weight: 600; color: #fff; text-transform: none; letter-spacing: 1px;">
+                Agenda Pacífico 2026</h2>
+            <p style="margin: 0 auto; max-width: 800px; text-align: center;">Gestiona tus eventos y descubre las
+                festividades de la región.</p>
+        </div>
+
+        <div class="calendar-app-container">
+            <!-- Panel Lateral (Imágenes e Info) -->
+            <aside class="cal-side-panel">
+                <div class="cal-image-box">
+                    <img id="monthImage" src="assets/images/calendar/enero.jpg" alt="Ilustración del mes">
+                    <div class="cal-image-info">
+                        <h3 id="imageTitle">Enero</h3>
+                        <p id="imageDesc">Comienzo de nuevos propósitos en el litoral.</p>
+                    </div>
+                </div>
+
+                <div class="cal-events-panel">
+                    <h3>Eventos: <span id="selectedDateText">Hoy</span></h3>
+                    <ul id="eventsList" class="cal-events-list">
+                        <!-- Eventos inyectados por JS -->
+                    </ul>
+                    <p id="noEventsMsg">Sin eventos programados.</p>
+                </div>
+            </aside>
+
+            <!-- Grilla del Calendario -->
+            <main class="cal-main-grid">
+                <header class="cal-grid-header">
+                    <div class="cal-current-date" id="currentDateDisplay">Enero 2026</div>
+                    <div class="cal-nav-buttons">
+                        <button class="cal-btn" id="prevMonth">&lt;</button>
+                        <button class="cal-btn" id="todayBtn">Hoy</button>
+                        <button class="cal-btn" id="nextMonth">&gt;</button>
+                    </div>
+                </header>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Nombres de días y números inyectados por JS -->
+                </div>
+            </main>
+        </div>
+
+        <!-- PIE DE PAGINA -->
+        <footer>
+            <p>&copy; 2026 Proyecto Resistencia Pacífica</p>
+            <div class="footer-names">
+                <span>Daniela Eslava</span>
+                <span>Mauricio Marín</span>
+                <span>Cristian Téllez</span>
+            </div>
+            <div class="footer-attribution">
+                recursos visuales gracias a Edwin Gacha e Inteligencia Artificial
+            </div>
+        </footer>
+
+        <!-- Event Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="calendar-modal">
+                <h3>Añadir Evento</h3>
+                <p id="modalDateDisplay"></p>
+                <input type="text" id="eventInput" placeholder="Nombre del evento...">
+                <div class="modal-footer">
+                    <button class="cal-btn" id="cancelBtn">Cancelar</button>
+                    <button class="cal-btn primary" id="saveBtn">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONFIGURACIÓN DEL CALENDARIO -->
+        <div id="calendar-config-html" style="display: none;">
+            <img class="cal-config-image" title="Enero" alt="Comienzo de nuevos propósitos en el litoral Pacífico."
+                src="assets/images/calendar/enero.jpg">
+            <img class="cal-config-image" title="Febrero" alt="Mes de ballenas y brisas marinas refrescantes."
+                src="assets/images/calendar/febrero.jpg">
+            <img class="cal-config-image" title="Marzo" alt="Tiempo de renacimiento y selva vibrante." src="assets/images/calendar/marzo.jpg">
+            <img class="cal-config-image" title="Abril" alt="Lluvias benditas que nutren nuestros esteros."
+                src="assets/images/calendar/abril.jpg">
+            <img class="cal-config-image" title="Mayo" alt="Cantos de río y cielos despejados de esperanza."
+                src="assets/images/calendar/mayo.jpg">
+            <img class="cal-config-image" title="Junio" alt="Folclor y tradición en cada rincón del puerto."
+                src="assets/images/calendar/junio_nueva.png">
+            <img class="cal-config-image" title="Julio" alt="Aventuras bajo el sol y mar picado de alegría."
+                src="assets/images/calendar/julio.jpg">
+            <img class="cal-config-image" title="Agosto" alt="Atardeceres dorados sobre la bahía." src="assets/images/calendar/agosto.jpg">
+            <img class="cal-config-image" title="Septiembre" alt="Susurros rítmicos de la marimba y la selva."
+                src="assets/images/calendar/septiembre.jpg">
+            <img class="cal-config-image" title="Octubre" alt="Misterios de la selva bajo la luna llena."
+                src="assets/images/calendar/octubre.jpg">
+            <img class="cal-config-image" title="Noviembre" alt="Cielos melancólicos que invitan a la reflexión."
+                src="assets/images/calendar/noviembre.jpg">
+            <img class="cal-config-image" title="Diciembre" alt="Luces de fiesta y cierre de ciclos ancestrales."
+                src="assets/images/calendar/diciembre.jpg">
+        </div>
+
+        <script src="js/script.js"></script>
+</body>
+
+</html>
