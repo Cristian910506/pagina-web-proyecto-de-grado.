@@ -1189,6 +1189,11 @@ footer {
         padding: 40px 5%;
     }
 
+    /* FIX para los títulos de sección en móviles (tapan la barra de navegación) */
+    .section-header {
+        padding-top: 140px !important;
+    }
+
     .info-block:nth-child(even) {
         justify-content: flex-start;
     }
@@ -1207,7 +1212,7 @@ footer {
     }
 
     .calendar-section {
-        padding: 140px 5% 40px;
+        padding: 40px 5%;
     }
 
     .calendar-container {
@@ -1223,7 +1228,7 @@ footer {
     }
 
     .playlist-section {
-        padding: 140px 5% 40px;
+        padding: 40px 5%;
     }
 
     .playlist-container {
@@ -1251,7 +1256,7 @@ footer {
     }
 
     .gallery-section, .mapa-section {
-        padding: 140px 5% 40px !important;
+        padding: 40px 5% !important;
     }
 }
 
