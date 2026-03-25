@@ -125,6 +125,12 @@
     }
 }
 
+@media (max-width: 768px) {
+    .territory-section {
+        padding-top: 140px;
+    }
+}
+
 @media (max-width: 600px) {
     .territory-images {
         grid-template-columns: 1fr;

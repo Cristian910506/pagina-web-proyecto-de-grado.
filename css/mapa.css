@@ -170,6 +170,10 @@
 }
 
 @media (max-width: 768px) {
+    .mapa-section {
+        padding-top: 140px;
+    }
+
     .map-app-container {
         flex-direction: column;
     }
