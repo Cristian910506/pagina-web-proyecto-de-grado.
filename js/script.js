@@ -285,24 +285,32 @@ if (playerContainer) {
     const songs = Array.from(document.querySelectorAll('.song-item'));
     let songIndex = 0;
 
-    function loadSong(index) {
+    function loadSong(index, shouldLoad = true) {
         const song = songs[index];
         const src = song.getAttribute('data-src');
-        const title = song.querySelector('span:first-child').innerText;
-
-        // Extraer artista del texto del título si existe, o usar el span
+        
+        // Extraer artista y título
         const fullText = song.querySelector('span:first-child').innerText;
         const parts = fullText.split(' - ');
 
         currentTitle.innerText = parts[0];
         currentArtist.innerText = parts[1] || 'Artista Desconocido';
-        mainAudio.src = src;
+        
+        // Solo cargar el archivo si es necesario (evita descargas automáticas iniciales)
+        if (shouldLoad) {
+            mainAudio.src = src;
+        }
 
         songs.forEach(s => s.classList.remove('active'));
         song.classList.add('active');
     }
 
     function playSong() {
+        // Cargar el src si aún está vacío (para la primera vez)
+        if (!mainAudio.src || mainAudio.src.endsWith(window.location.pathname) || mainAudio.src === "") {
+            const src = songs[songIndex].getAttribute('data-src');
+            mainAudio.src = src;
+        }
         playerContainer.classList.add('playing');
         playBtn.innerText = 'Pausar';
         mainAudio.play();
@@ -379,8 +387,8 @@ if (playerContainer) {
     mainAudio.addEventListener('ended', nextSong);
     progressContainer.addEventListener('click', setProgress);
 
-    // Iniciar con la primera canción
-    loadSong(songIndex);
+    // Iniciar con la primera canción en pantalla, pero sin descargar el archivo aún
+    loadSong(songIndex, false);
 }
 
 // --- LÓGICA DEL CURSOR PERSONALIZADO ---
