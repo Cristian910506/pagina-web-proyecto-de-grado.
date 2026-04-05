@@ -314,6 +314,10 @@ nav {
     line-height: 1.6;
     opacity: 0.7;
     margin-bottom: 30px;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
 }
 
 .hero-buttons {
@@ -501,6 +505,10 @@ nav {
     line-height: 1.8;
     opacity: 0.9;
     font-size: 1.1rem;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
 }
 
 /* --- SECCIÓN CALENDARIO INTERACTIVO AVANZADO --- */
@@ -817,6 +825,17 @@ nav {
         align-items: flex-start;
         text-align: left;
         gap: 5px;
+        width: 100%;
+    }
+
+    .song-item span:first-child,
+    .song-item span:last-child {
+        white-space: normal; /* Permitir que el texto baje a la siguiente línea */
+        word-wrap: break-word;
+        overflow: visible;
+        text-overflow: clip; /* Quitar puntos suspensivos para mostrar todo el texto */
+        width: 100%;
+        text-align: left;
     }
 
     /* Textos del reproductor encogidos y centrados */
@@ -1252,7 +1271,8 @@ footer {
 
     .song-list {
         width: 100%;
-        max-height: 300px;
+        max-height: 400px; /* Un poco más de espacio en móviles si es necesario */
+        padding: 5px;
     }
 
     .gallery-section, .mapa-section {
@@ -1379,7 +1399,10 @@ h4 {
     font-size: 0.95rem;
     line-height: 1.6;
     opacity: 0.8;
-    text-align: center;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
 }
 
 .btn-learn {
