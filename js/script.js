@@ -391,41 +391,54 @@ if (playerContainer) {
     loadSong(songIndex, false);
 }
 
-// --- LÓGICA DEL CURSOR PERSONALIZADO ---
+// --- LÓGICA DEL CURSOR PERSONALIZADO OPTIMIZADA ---
 const cursor = document.getElementById('custom-cursor');
 const follower = document.getElementById('cursor-follower');
 
-let mouseX = 0, mouseY = 0;
-let cursorX = 0, cursorY = 0;
-let followerX = 0, followerY = 0;
+// No ejecutar nada del cursor en dispositivos táctiles para ahorrar recursos
+const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches;
 
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    // Actualización instantánea del punto central (Hardware acceleration)
-    if (cursor) {
+if (!isTouchDevice && cursor && follower) {
+    let mouseX = 0, mouseY = 0;
+    let followerX = 0, followerY = 0;
+    let rafActive = false;
+
+    // Solo se dispara con el movimiento del mouse
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        // Actualizamos el cursor principal instantáneamente
         cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-    }
-});
+        
+        // Si el bucle de animación no está corriendo, inícialo
+        if (!rafActive) {
+            rafActive = true;
+            requestAnimationFrame(animateCursor);
+        }
+    });
 
-function animateCursor() {
-    const dx = mouseX - followerX;
-    const dy = mouseY - followerY;
+    function animateCursor() {
+        const dx = mouseX - followerX;
+        const dy = mouseY - followerY;
 
-    // El seguidor aún usa RAF para el efecto de suavizado
-    if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
-        followerX += dx * 0.15; // Un poco más rápido para mejor respuesta
+        // Si la distancia es insignificante, detenemos el bucle para ahorrar batería/CPU
+        if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+            rafActive = false;
+            return; 
+        }
+
+        followerX += dx * 0.15;
         followerY += dy * 0.15;
 
-        if (follower) {
-            follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0) translate(-50%, -50%)`;
-        }
-    }
+        follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0) translate(-50%, -50%)`;
 
-    requestAnimationFrame(animateCursor);
-}
-if (cursor && follower) {
-    animateCursor();
+        requestAnimationFrame(animateCursor);
+    }
+} else if (isTouchDevice) {
+    // Si es móvil, nos aseguramos que el cursor esté oculto (limpieza extra)
+    if (cursor) cursor.style.display = 'none';
+    if (follower) follower.style.display = 'none';
 }
 
 // Delegación de eventos para el efecto hover del cursor (Optimizada)
@@ -508,6 +521,13 @@ if (lightbox && lightboxImg && closeLightbox) {
         galleryImages = Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
     };
 
+    const preloadImage = (index) => {
+        if (index < 0) index = galleryImages.length - 1;
+        if (index >= galleryImages.length) index = 0;
+        const img = new Image();
+        img.src = galleryImages[index];
+    };
+
     const showImage = (index) => {
         if (galleryImages.length === 0) populateGallery();
         
@@ -515,7 +535,19 @@ if (lightbox && lightboxImg && closeLightbox) {
         if (index >= galleryImages.length) index = 0;
         
         currentImageIndex = index;
-        lightboxImg.src = galleryImages[currentImageIndex];
+        
+        // Efecto de transición suave al cambiar de imagen
+        lightboxImg.style.opacity = '0';
+        setTimeout(() => {
+            lightboxImg.src = galleryImages[currentImageIndex];
+            lightboxImg.onload = () => {
+                lightboxImg.style.opacity = '1';
+            };
+            
+            // Precarga inteligente: Cargar la siguiente y anterior en segundo plano
+            preloadImage(currentImageIndex + 1);
+            preloadImage(currentImageIndex - 1);
+        }, 150);
     };
 
     document.addEventListener('click', (e) => {
@@ -587,11 +619,14 @@ if (lightbox && lightboxImg && closeLightbox) {
 
     function handleSwipe() {
         const swipeThreshold = 50;
-        if (touchEndX < touchStartX - swipeThreshold) {
-            showImage(currentImageIndex + 1); // Deslizar Izquierda -> Siguiente
-        }
-        if (touchEndX > touchStartX + swipeThreshold) {
-            showImage(currentImageIndex - 1); // Deslizar Derecha -> Anterior
+        const deltaX = touchEndX - touchStartX;
+        
+        if (Math.abs(deltaX) > swipeThreshold) {
+            if (deltaX < 0) {
+                showImage(currentImageIndex + 1); // Deslizar Izquierda -> Siguiente
+            } else {
+                showImage(currentImageIndex - 1); // Deslizar Derecha -> Anterior
+            }
         }
     }
 }
